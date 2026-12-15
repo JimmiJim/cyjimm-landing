@@ -99,6 +99,11 @@ html[data-cyjimm-theme="light"] .cyjimm-global-links a[href$="/contact/"]:not([l
 .cyjimm-global-menu {
   display: none;
   margin-inline-start: auto;
+  /* 44×44 minimum tap target; padding and type stay as-is so the label does not grow. */
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  align-items: center;
+  justify-content: center;
   padding: 0.55rem 0.8rem;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 0.75rem;

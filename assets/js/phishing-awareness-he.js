@@ -109,6 +109,8 @@ const state = {
   answered: new Set(),
   lockedQuestions: new Set(),
   level: 'easy',
+  active: false,
+  deadline: 0,
   timeLeft: 0,
   timer: null,
   currentQuestions: []
@@ -168,6 +170,7 @@ function closeMobileMenu() {
 }
 
 function setLevel(level) {
+  if (state.active) return;
   state.level = level;
   const levelLabel = LEVEL_CONFIG[level].label;
   document.getElementById('levelValue').textContent = levelLabel;
@@ -187,6 +190,9 @@ function updateCountersPreview() {
 }
 
 function startTraining() {
+  if (state.active) return;
+  state.active = true;
+  document.querySelectorAll('[data-level]').forEach(button => button.disabled = true);
   clearInterval(state.timer);
   state.score = 0;
   state.correctAnswers = 0;
@@ -194,6 +200,7 @@ function startTraining() {
   state.lockedQuestions.clear();
   state.currentQuestions = getQuestionsForLevel(state.level);
   state.timeLeft = LEVEL_CONFIG[state.level].time;
+  state.deadline = Date.now() + state.timeLeft * 1000;
 
   document.getElementById('scoreValue').textContent = `0/${MAX_SCORE}`;
   document.getElementById('mobileScoreValue').textContent = `0/${MAX_SCORE}`;
@@ -208,7 +215,7 @@ function startTraining() {
   goToSection('quiz');
 
   state.timer = setInterval(function() {
-    state.timeLeft -= 1;
+    state.timeLeft = Math.max(0, Math.ceil((state.deadline - Date.now()) / 1000));
     document.getElementById('timerValue').textContent = String(Math.max(state.timeLeft, 0));
     if (state.timeLeft <= 0) finishTraining('נגמר הזמן.');
   }, 1000);
@@ -231,6 +238,11 @@ function renderQuestions() {
 }
 
 function answerQuestion(questionId, choiceIndex, buttonEl) {
+  if (!state.active) return;
+  if (Date.now() >= state.deadline) {
+    finishTraining('נגמר הזמן.');
+    return;
+  }
   if (state.lockedQuestions.has(questionId)) return;
 
   const q = state.currentQuestions.find(x => x.id === questionId);
@@ -280,6 +292,10 @@ function updateDashboard() {
 }
 
 function finishTraining(reason) {
+  if (!state.active) return;
+  state.active = false;
+  document.querySelectorAll('[data-level]').forEach(button => button.disabled = false);
+  document.querySelectorAll('#quizContainer button').forEach(button => button.disabled = true);
   clearInterval(state.timer);
   state.timer = null;
 

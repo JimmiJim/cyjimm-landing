@@ -172,7 +172,7 @@ html[data-cyjimm-text-scale] body#top .hero h1 {
 .faq a { color: var(--h-link); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Secondary paths: consumer services, training, guides */
-.more-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .more-grid h3 { margin: 0 0 6px; font-size: 1.05em; }
 .more-grid p { margin: 0; color: var(--h-muted); }
 .guide-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 14px 0 0; padding: 0; list-style: none; }
@@ -190,7 +190,7 @@ html[data-cyjimm-theme="light"] .btn-ghost { border-color: var(--h-line-strong);
 html[data-cyjimm-theme="light"] .pipe-panel { box-shadow: 0 14px 34px rgba(15, 23, 42, 0.07); }
 
 @media (min-width: 1280px) {
-  .svc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .svc-grid, .more-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 @media (max-width: 1080px) {
@@ -202,12 +202,12 @@ html[data-cyjimm-theme="light"] .pipe-panel { box-shadow: 0 14px 34px rgba(15, 2
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-visual { width: min(100%, 520px); margin-inline: auto; }
   .work-grid,
-  .more-grid,
   .faq { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 720px) {
   .svc-grid,
+  .more-grid,
   .why-grid,
   .proc { grid-template-columns: minmax(0, 1fr); }
 

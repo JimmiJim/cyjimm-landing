@@ -156,3 +156,82 @@ html[data-cyjimm-theme="light"] .cyjimm-global-links a[href$="/contact/"]:not([l
     overflow-wrap: anywhere;
   }
 }
+
+/* Floating WhatsApp link (CJ-WHATSAPP-FLOATING-20261222): inline-end corner, opposite the accessibility buttons at inline-start */
+.cyjimm-whatsapp {
+  position: fixed;
+  inset-inline-end: 1rem;
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  /* Under the header (100) and the phishing drawer, so open menus cover the button and not the other way round */
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  /* WhatsApp teal, not the light brand green: white glyph keeps >3:1 contrast */
+  background: #128c7e !important; /* the light theme and legal pages recolor every link */
+  color: #fff !important;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 100ms ease-out;
+}
+
+.cyjimm-whatsapp:hover {
+  background: #0f7a6e !important;
+}
+
+.cyjimm-whatsapp:active {
+  background: #0c665c !important;
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cyjimm-whatsapp:active {
+    transform: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .cyjimm-whatsapp {
+    background: #075e54 !important;
+  }
+}
+
+html.cyjimm-a11y-high-contrast .cyjimm-whatsapp {
+  background: #000 !important;
+}
+
+/* Space below the last footer line so the floating buttons never cover it once scrolled to the end */
+body::after {
+  content: "";
+  display: block;
+  height: 5rem;
+}
+
+@media (max-width: 420px) {
+  .cyjimm-whatsapp {
+    inset-inline-end: 0.65rem;
+    inset-block-end: max(0.65rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* The phishing page already has its own menu button in this corner on phones */
+@media (max-width: 640px) {
+  body.phishing-page .cyjimm-whatsapp {
+    inset-block-end: calc(16px + 56px + 0.75rem);
+  }
+
+  body.phishing-page::after {
+    height: 10rem;
+  }
+}
+
+@media print {
+  .cyjimm-whatsapp {
+    display: none;
+  }
+}
